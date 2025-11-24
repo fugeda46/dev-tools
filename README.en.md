@@ -68,7 +68,7 @@ A comprehensive, offline-capable developer toolkit featuring a beautiful, Apple-
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/dev-tools.git
+   git clone https://github.com/fugeda46/dev-tools.git
    cd dev-tools
    ```
 
@@ -118,3 +118,4 @@ This project aims to replicate the premium feel of Apple's design language:
 ## 📄 License
 
 This project is open source and available under the [MIT License](LICENSE).
+
