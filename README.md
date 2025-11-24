@@ -68,7 +68,7 @@
 
 1. **克隆仓库**
    ```bash
-   git clone https://github.com/yourusername/dev-tools.git
+   git clone https://github.com/fugeda46/dev-tools.git
    cd dev-tools
    ```
 
@@ -118,3 +118,4 @@ dev-tools/
 ## 📄 许可证
 
 本项目开源并基于 [MIT License](LICENSE) 许可证发布。
+
