@@ -1,0 +1,17 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<div class="row">
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">内容 (URL 或文本)</label>
+            <textarea id="qr-input" class="form-control" placeholder="https://example.com"></textarea>
+        </div>
+        <button id="btn-generate" class="btn btn-primary">生成二维码</button>
+    </div>
+    <div class="col"
+        style="display: flex; align-items: center; justify-content: center; background: var(--bg-body); border-radius: var(--radius-md); min-height: 300px;">
+        <img id="qr-image" style="display: none; max-width: 100%; border-radius: 8px; box-shadow: var(--shadow-md);">
+    </div>
+</div>
+{% endblock %}

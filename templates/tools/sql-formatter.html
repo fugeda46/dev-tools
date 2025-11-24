@@ -1,0 +1,42 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<script src="https://unpkg.com/sql-formatter@4.0.2/dist/sql-formatter.min.js"></script>
+
+<div class="row">
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">输入 SQL</label>
+            <textarea id="sql-input" class="form-control" style="height: 300px;"
+                placeholder="SELECT * FROM table..."></textarea>
+        </div>
+        <div class="actions">
+            <button id="btn-format-sql" class="btn btn-primary">格式化 SQL</button>
+        </div>
+    </div>
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">结果</label>
+            <textarea id="sql-output" class="form-control" style="height: 300px;" readonly></textarea>
+        </div>
+        <button class="btn btn-secondary"
+            onclick="copyToClipboard(document.getElementById('sql-output').value)">复制</button>
+    </div>
+</div>
+
+<script>
+    document.getElementById('btn-format-sql').addEventListener('click', () => {
+        const input = document.getElementById('sql-input').value;
+        const output = document.getElementById('sql-output');
+
+        try {
+            // sqlFormatter is exposed globally by the CDN
+            output.value = sqlFormatter.format(input);
+            showToast('SQL 已格式化', 'success');
+        } catch (e) {
+            output.value = e.message;
+            showToast('格式化失败', 'error');
+        }
+    });
+</script>
+{% endblock %}

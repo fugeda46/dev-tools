@@ -1,0 +1,31 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<div style="display: flex; gap: 12px; margin-bottom: 24px;">
+    <div style="flex: 1;">
+        <label class="input-label">正则表达式</label>
+        <input type="text" id="regex-pattern" class="form-control" placeholder="/pattern/" value="\b\w+\b">
+    </div>
+    <div style="width: 100px;">
+        <label class="input-label">修饰符</label>
+        <input type="text" id="regex-flags" class="form-control" placeholder="gim" value="g">
+    </div>
+</div>
+
+<div class="row">
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">测试文本</label>
+            <textarea id="regex-text" class="form-control"
+                style="height: 300px;">Hello world! This is a test string for regex matching.</textarea>
+        </div>
+    </div>
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">匹配结果</label>
+            <div id="regex-output" class="form-control"
+                style="height: 300px; overflow-y: auto; white-space: pre-wrap; background: var(--bg-body);"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}

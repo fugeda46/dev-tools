@@ -1,0 +1,53 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<div class="row">
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">输入文本</label>
+            <textarea id="char-input" class="form-control" style="height: 300px;" placeholder="开始输入..."></textarea>
+        </div>
+    </div>
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">统计结果</label>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <div class="stat-card"
+                    style="background: var(--bg-body); padding: 16px; border-radius: 8px; text-align: center;">
+                    <div style="font-size: 13px; color: var(--text-secondary);">字符数 (含空格)</div>
+                    <div id="count-chars" style="font-size: 24px; font-weight: 600; margin-top: 4px;">0</div>
+                </div>
+                <div class="stat-card"
+                    style="background: var(--bg-body); padding: 16px; border-radius: 8px; text-align: center;">
+                    <div style="font-size: 13px; color: var(--text-secondary);">字符数 (不含空格)</div>
+                    <div id="count-chars-no-space" style="font-size: 24px; font-weight: 600; margin-top: 4px;">0</div>
+                </div>
+                <div class="stat-card"
+                    style="background: var(--bg-body); padding: 16px; border-radius: 8px; text-align: center;">
+                    <div style="font-size: 13px; color: var(--text-secondary);">单词数 (英文)</div>
+                    <div id="count-words" style="font-size: 24px; font-weight: 600; margin-top: 4px;">0</div>
+                </div>
+                <div class="stat-card"
+                    style="background: var(--bg-body); padding: 16px; border-radius: 8px; text-align: center;">
+                    <div style="font-size: 13px; color: var(--text-secondary);">行数</div>
+                    <div id="count-lines" style="font-size: 24px; font-weight: 600; margin-top: 4px;">0</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('char-input').addEventListener('input', (e) => {
+        const text = e.target.value;
+
+        document.getElementById('count-chars').textContent = text.length;
+        document.getElementById('count-chars-no-space').textContent = text.replace(/\s/g, '').length;
+        document.getElementById('count-lines').textContent = text ? text.split(/\r\n|\r|\n/).length : 0;
+
+        // Simple word count
+        const words = text.trim().split(/\s+/);
+        document.getElementById('count-words').textContent = text.trim() ? words.length : 0;
+    });
+</script>
+{% endblock %}

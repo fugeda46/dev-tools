@@ -1,0 +1,24 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<div class="row">
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">输入 URL / 文本</label>
+            <textarea id="url-input" class="form-control" placeholder="输入要编码/解码的 URL..."></textarea>
+        </div>
+        <div class="actions">
+            <button id="btn-encode" class="btn btn-primary">编码</button>
+            <button id="btn-decode" class="btn btn-secondary">解码</button>
+        </div>
+    </div>
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">结果</label>
+            <textarea id="url-output" class="form-control" readonly></textarea>
+        </div>
+        <button class="btn btn-secondary"
+            onclick="copyToClipboard(document.getElementById('url-output').value)">复制</button>
+    </div>
+</div>
+{% endblock %}

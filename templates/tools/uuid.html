@@ -1,0 +1,24 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <div class="input-group">
+        <label class="input-label">生成的 UUID (v4)</label>
+        <div style="display: flex; gap: 12px;">
+            <input type="text" id="uuid-output" class="form-control" readonly
+                style="font-size: 18px; text-align: center;">
+            <button class="btn btn-secondary"
+                onclick="copyToClipboard(document.getElementById('uuid-output').value)">复制</button>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 32px;">
+        <button id="btn-v4" class="btn btn-primary btn-lg" style="padding: 16px 32px; font-size: 16px;">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            生成新的 UUID
+        </button>
+    </div>
+</div>
+{% endblock %}

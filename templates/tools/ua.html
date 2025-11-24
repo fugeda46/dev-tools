@@ -1,0 +1,57 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<div class="row">
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">User-Agent 字符串</label>
+            <textarea id="ua-input" class="form-control" style="height: 100px;"></textarea>
+        </div>
+        <button id="btn-parse-ua" class="btn btn-primary">解析</button>
+        <button id="btn-my-ua" class="btn btn-secondary">获取我的 UA</button>
+    </div>
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">解析结果</label>
+            <div style="display: grid; gap: 12px;">
+                <div class="input-group">
+                    <label style="font-size: 12px; color: var(--text-secondary);">浏览器 (Browser)</label>
+                    <input type="text" id="ua-browser" class="form-control" readonly>
+                </div>
+                <div class="input-group">
+                    <label style="font-size: 12px; color: var(--text-secondary);">操作系统 (OS)</label>
+                    <input type="text" id="ua-os" class="form-control" readonly>
+                </div>
+                <div class="input-group">
+                    <label style="font-size: 12px; color: var(--text-secondary);">设备 (Device)</label>
+                    <input type="text" id="ua-device" class="form-control" readonly>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/ua-parser-js@1.0.35/dist/ua-parser.min.js"></script>
+<script>
+    const input = document.getElementById('ua-input');
+
+    document.getElementById('btn-my-ua').addEventListener('click', () => {
+        input.value = navigator.userAgent;
+        parseUA();
+    });
+
+    document.getElementById('btn-parse-ua').addEventListener('click', parseUA);
+
+    function parseUA() {
+        const parser = new UAParser(input.value);
+        const result = parser.getResult();
+
+        document.getElementById('ua-browser').value = `${result.browser.name || 'Unknown'} ${result.browser.version || ''}`;
+        document.getElementById('ua-os').value = `${result.os.name || 'Unknown'} ${result.os.version || ''}`;
+        document.getElementById('ua-device').value = `${result.device.vendor || ''} ${result.device.model || ''} ${result.device.type || 'Desktop'}`;
+    }
+
+    // Init with current UA
+    document.getElementById('btn-my-ua').click();
+</script>
+{% endblock %}

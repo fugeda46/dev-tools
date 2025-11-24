@@ -1,0 +1,59 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<!-- Prettier Standalone -->
+<script src="https://unpkg.com/prettier@2.8.8/standalone.js"></script>
+<script src="https://unpkg.com/prettier@2.8.8/parser-html.js"></script>
+<script src="https://unpkg.com/prettier@2.8.8/parser-postcss.js"></script>
+<script src="https://unpkg.com/prettier@2.8.8/parser-babel.js"></script>
+
+<div class="row">
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">输入代码 (HTML/CSS/JS)</label>
+            <textarea id="code-input" class="form-control" style="height: 400px;" placeholder="粘贴代码..."></textarea>
+        </div>
+        <div class="actions">
+            <select id="code-lang" class="form-control" style="width: auto; display: inline-block;">
+                <option value="html">HTML</option>
+                <option value="css">CSS</option>
+                <option value="javascript">JavaScript</option>
+            </select>
+            <button id="btn-format-code" class="btn btn-primary">格式化</button>
+        </div>
+    </div>
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">结果</label>
+            <textarea id="code-output" class="form-control" style="height: 400px;" readonly></textarea>
+        </div>
+        <button class="btn btn-secondary"
+            onclick="copyToClipboard(document.getElementById('code-output').value)">复制</button>
+    </div>
+</div>
+
+<script>
+    document.getElementById('btn-format-code').addEventListener('click', () => {
+        const input = document.getElementById('code-input').value;
+        const lang = document.getElementById('code-lang').value;
+        const output = document.getElementById('code-output');
+
+        try {
+            let parser = lang;
+            if (lang === 'javascript') parser = 'babel';
+
+            const formatted = prettier.format(input, {
+                parser: parser,
+                plugins: prettierPlugins,
+                semi: true,
+                singleQuote: true
+            });
+            output.value = formatted;
+            showToast('格式化成功', 'success');
+        } catch (e) {
+            output.value = e.message;
+            showToast('格式化失败', 'error');
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<style>
+    .diff-line {
+        font-family: monospace;
+        white-space: pre-wrap;
+        padding: 2px 4px;
+    }
+
+    .diff-add {
+        background: rgba(52, 199, 89, 0.2);
+        color: #006400;
+    }
+
+    .diff-del {
+        background: rgba(255, 59, 48, 0.2);
+        color: #8B0000;
+    }
+</style>
+
+<div class="row">
+    <div class="col">
+        <label class="input-label">原文</label>
+        <textarea id="diff-text1" class="form-control"
+            style="height: 200px;">The quick brown fox jumps over the lazy dog.</textarea>
+    </div>
+    <div class="col">
+        <label class="input-label">修改后</label>
+        <textarea id="diff-text2" class="form-control"
+            style="height: 200px;">The quick brown cat jumps over the lazy dog.</textarea>
+    </div>
+</div>
+
+<div style="text-align: center; margin: 24px 0;">
+    <button id="btn-diff" class="btn btn-primary">比较差异</button>
+</div>
+
+<div class="input-group">
+    <label class="input-label">差异结果</label>
+    <div id="diff-output" class="form-control" style="min-height: 200px; background: var(--bg-body); overflow-y: auto;">
+    </div>
+</div>
+{% endblock %}

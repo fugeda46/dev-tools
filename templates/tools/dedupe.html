@@ -1,0 +1,37 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<div class="row">
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">输入列表 (每行一项)</label>
+            <textarea id="dedupe-input" class="form-control" style="height: 300px;"
+                placeholder="Apple&#10;Banana&#10;Apple&#10;Orange"></textarea>
+        </div>
+        <button id="btn-dedupe" class="btn btn-primary">去重</button>
+    </div>
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">结果</label>
+            <textarea id="dedupe-output" class="form-control" style="height: 300px;" readonly></textarea>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div id="dedupe-stats" style="font-size: 13px; color: var(--text-secondary);"></div>
+            <button class="btn btn-secondary"
+                onclick="copyToClipboard(document.getElementById('dedupe-output').value)">复制结果</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('btn-dedupe').addEventListener('click', () => {
+        const text = document.getElementById('dedupe-input').value;
+        const lines = text.split('\n'); // Keep empty lines? Maybe filter them.
+        const unique = [...new Set(lines)];
+
+        document.getElementById('dedupe-output').value = unique.join('\n');
+        document.getElementById('dedupe-stats').textContent = `原行数: ${lines.length} | 去重后: ${unique.length} | 移除: ${lines.length - unique.length}`;
+        showToast('去重完成', 'success');
+    });
+</script>
+{% endblock %}

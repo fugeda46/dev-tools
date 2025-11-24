@@ -1,0 +1,53 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<div class="row">
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">十进制 (Decimal)</label>
+            <input type="text" id="base-10" class="form-control" placeholder="123">
+        </div>
+        <div class="input-group">
+            <label class="input-label">二进制 (Binary)</label>
+            <input type="text" id="base-2" class="form-control" placeholder="1111011">
+        </div>
+        <div class="input-group">
+            <label class="input-label">八进制 (Octal)</label>
+            <input type="text" id="base-8" class="form-control" placeholder="173">
+        </div>
+        <div class="input-group">
+            <label class="input-label">十六进制 (Hex)</label>
+            <input type="text" id="base-16" class="form-control" placeholder="7B">
+        </div>
+    </div>
+</div>
+
+<script>
+    const b10 = document.getElementById('base-10');
+    const b2 = document.getElementById('base-2');
+    const b8 = document.getElementById('base-8');
+    const b16 = document.getElementById('base-16');
+
+    function update(val, radix) {
+        if (val === '') {
+            [b10, b2, b8, b16].forEach(el => el.value = '');
+            return;
+        }
+
+        try {
+            const num = parseInt(val, radix);
+            if (isNaN(num)) return;
+
+            if (radix !== 10) b10.value = num.toString(10);
+            if (radix !== 2) b2.value = num.toString(2);
+            if (radix !== 8) b8.value = num.toString(8);
+            if (radix !== 16) b16.value = num.toString(16).toUpperCase();
+        } catch (e) { }
+    }
+
+    b10.addEventListener('input', (e) => update(e.target.value, 10));
+    b2.addEventListener('input', (e) => update(e.target.value, 2));
+    b8.addEventListener('input', (e) => update(e.target.value, 8));
+    b16.addEventListener('input', (e) => update(e.target.value, 16));
+</script>
+{% endblock %}

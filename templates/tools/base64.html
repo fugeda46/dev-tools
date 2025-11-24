@@ -1,0 +1,24 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<div class="row">
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">输入文本</label>
+            <textarea id="b64-input" class="form-control" placeholder="输入要编码/解码的文本..."></textarea>
+        </div>
+        <div class="actions">
+            <button id="btn-encode" class="btn btn-primary">Base64 编码</button>
+            <button id="btn-decode" class="btn btn-secondary">Base64 解码</button>
+        </div>
+    </div>
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">结果</label>
+            <textarea id="b64-output" class="form-control" readonly></textarea>
+        </div>
+        <button class="btn btn-secondary"
+            onclick="copyToClipboard(document.getElementById('b64-output').value)">复制</button>
+    </div>
+</div>
+{% endblock %}

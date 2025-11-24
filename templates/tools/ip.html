@@ -1,0 +1,28 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<div class="row">
+    <div class="col">
+        <div class="stat-card"
+            style="background: var(--bg-body); padding: 32px; border-radius: 16px; text-align: center;">
+            <div style="font-size: 14px; color: var(--text-secondary); margin-bottom: 16px;">您的 IP 地址</div>
+            <div id="ip-display" style="font-size: 48px; font-weight: 700; color: var(--primary);">Loading...</div>
+            <button class="btn btn-secondary" style="margin-top: 24px;"
+                onclick="copyToClipboard(document.getElementById('ip-display').textContent)">复制 IP</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    async function getIP() {
+        try {
+            const res = await fetch('/api/ip');
+            const data = await res.json();
+            document.getElementById('ip-display').textContent = data.ip;
+        } catch (e) {
+            document.getElementById('ip-display').textContent = '获取失败';
+        }
+    }
+    getIP();
+</script>
+{% endblock %}

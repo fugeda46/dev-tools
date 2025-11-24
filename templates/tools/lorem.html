@@ -1,0 +1,35 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<div class="row">
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">段落数量</label>
+            <input type="number" id="lorem-count" value="3" min="1" max="20" class="form-control">
+        </div>
+        <button id="btn-gen-lorem" class="btn btn-primary" style="width: 100%;">生成</button>
+    </div>
+    <div class="col" style="flex: 3;">
+        <div class="input-group">
+            <label class="input-label">结果</label>
+            <textarea id="lorem-output" class="form-control" style="height: 400px;" readonly></textarea>
+        </div>
+        <button class="btn btn-secondary"
+            onclick="copyToClipboard(document.getElementById('lorem-output').value)">复制</button>
+    </div>
+</div>
+
+<script>
+    const LOREM_TEXT = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.";
+
+    document.getElementById('btn-gen-lorem').addEventListener('click', () => {
+        const count = parseInt(document.getElementById('lorem-count').value);
+        let result = [];
+        for (let i = 0; i < count; i++) {
+            result.push(LOREM_TEXT);
+        }
+        document.getElementById('lorem-output').value = result.join('\n\n');
+    });
+    document.getElementById('btn-gen-lorem').click();
+</script>
+{% endblock %}

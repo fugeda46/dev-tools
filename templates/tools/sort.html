@@ -1,0 +1,61 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<div class="row">
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">输入列表 (每行一项)</label>
+            <textarea id="sort-input" class="form-control" style="height: 300px;"
+                placeholder="Banana&#10;Apple&#10;Orange"></textarea>
+        </div>
+        <div class="actions">
+            <button id="btn-sort-asc" class="btn btn-primary">A-Z 排序</button>
+            <button id="btn-sort-desc" class="btn btn-secondary">Z-A 排序</button>
+            <button id="btn-sort-num" class="btn btn-secondary">数字排序</button>
+            <button id="btn-reverse" class="btn btn-secondary">反转</button>
+            <button id="btn-shuffle" class="btn btn-secondary">打乱</button>
+        </div>
+    </div>
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">结果</label>
+            <textarea id="sort-output" class="form-control" style="height: 300px;" readonly></textarea>
+        </div>
+        <button class="btn btn-secondary"
+            onclick="copyToClipboard(document.getElementById('sort-output').value)">复制结果</button>
+    </div>
+</div>
+
+<script>
+    const input = document.getElementById('sort-input');
+    const output = document.getElementById('sort-output');
+
+    function getLines() {
+        return input.value.split('\n').filter(line => line.trim() !== '');
+    }
+
+    function setLines(lines) {
+        output.value = lines.join('\n');
+    }
+
+    document.getElementById('btn-sort-asc').addEventListener('click', () => {
+        setLines(getLines().sort());
+    });
+
+    document.getElementById('btn-sort-desc').addEventListener('click', () => {
+        setLines(getLines().sort().reverse());
+    });
+
+    document.getElementById('btn-sort-num').addEventListener('click', () => {
+        setLines(getLines().sort((a, b) => parseFloat(a) - parseFloat(b)));
+    });
+
+    document.getElementById('btn-reverse').addEventListener('click', () => {
+        setLines(getLines().reverse());
+    });
+
+    document.getElementById('btn-shuffle').addEventListener('click', () => {
+        setLines(getLines().sort(() => Math.random() - 0.5));
+    });
+</script>
+{% endblock %}

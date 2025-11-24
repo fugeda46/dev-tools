@@ -1,0 +1,41 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<div class="row">
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">输入文本</label>
+            <textarea id="entity-input" class="form-control" style="height: 200px;"
+                placeholder="<div class='test'>&copy;</div>"></textarea>
+        </div>
+        <div class="actions">
+            <button id="btn-encode-entity" class="btn btn-primary">编码</button>
+            <button id="btn-decode-entity" class="btn btn-secondary">解码</button>
+        </div>
+    </div>
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">结果</label>
+            <textarea id="entity-output" class="form-control" style="height: 200px;" readonly></textarea>
+        </div>
+        <button class="btn btn-secondary"
+            onclick="copyToClipboard(document.getElementById('entity-output').value)">复制</button>
+    </div>
+</div>
+
+<script>
+    document.getElementById('btn-encode-entity').addEventListener('click', () => {
+        const input = document.getElementById('entity-input').value;
+        const ta = document.createElement('textarea');
+        ta.innerText = input;
+        document.getElementById('entity-output').value = ta.innerHTML;
+    });
+
+    document.getElementById('btn-decode-entity').addEventListener('click', () => {
+        const input = document.getElementById('entity-input').value;
+        const ta = document.createElement('textarea');
+        ta.innerHTML = input;
+        document.getElementById('entity-output').value = ta.value;
+    });
+</script>
+{% endblock %}

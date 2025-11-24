@@ -1,0 +1,41 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<div class="row">
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">数学表达式</label>
+            <input type="text" id="math-input" class="form-control" placeholder="2 + 2 * (10 - 4)"
+                style="font-size: 18px;">
+        </div>
+        <div style="margin-top: 16px;">
+            <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 8px;">支持的函数: sin, cos, tan, sqrt,
+                pow, log, abs, pi, e</div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">计算结果</label>
+            <div id="math-output" style="font-size: 32px; font-weight: 600; color: var(--primary); min-height: 48px;">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
+<script>
+    const input = document.getElementById('math-input');
+    const output = document.getElementById('math-output');
+
+    input.addEventListener('input', () => {
+        try {
+            const result = math.evaluate(input.value);
+            output.textContent = result !== undefined ? result : '';
+            output.style.color = 'var(--primary)';
+        } catch (e) {
+            output.textContent = 'Error';
+            output.style.color = 'var(--danger)';
+        }
+    });
+</script>
+{% endblock %}

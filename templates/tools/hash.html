@@ -1,0 +1,35 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<div class="input-group">
+    <label class="input-label">输入文本</label>
+    <textarea id="hash-input" class="form-control" style="min-height: 80px;" placeholder="输入要计算哈希的文本..."></textarea>
+</div>
+
+<div style="display: grid; gap: 16px; margin-top: 24px;">
+    <div class="input-group">
+        <label class="input-label">MD5</label>
+        <div style="display: flex; gap: 8px;">
+            <input type="text" id="hash-md5" class="form-control" readonly>
+            <button class="btn btn-secondary"
+                onclick="copyToClipboard(document.getElementById('hash-md5').value)">复制</button>
+        </div>
+    </div>
+    <div class="input-group">
+        <label class="input-label">SHA-1</label>
+        <div style="display: flex; gap: 8px;">
+            <input type="text" id="hash-sha1" class="form-control" readonly>
+            <button class="btn btn-secondary"
+                onclick="copyToClipboard(document.getElementById('hash-sha1').value)">复制</button>
+        </div>
+    </div>
+    <div class="input-group">
+        <label class="input-label">SHA-256</label>
+        <div style="display: flex; gap: 8px;">
+            <input type="text" id="hash-sha256" class="form-control" readonly>
+            <button class="btn btn-secondary"
+                onclick="copyToClipboard(document.getElementById('hash-sha256').value)">复制</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

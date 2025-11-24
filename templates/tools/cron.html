@@ -1,0 +1,60 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<div class="row">
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">Cron 表达式</label>
+            <div style="display: flex; gap: 8px;">
+                <input type="text" id="cron-input" class="form-control" value="* * * * *"
+                    style="font-size: 18px; text-align: center;">
+                <button class="btn btn-secondary"
+                    onclick="copyToClipboard(document.getElementById('cron-input').value)">复制</button>
+            </div>
+        </div>
+
+        <div style="margin-top: 24px; background: var(--bg-body); padding: 16px; border-radius: 8px;">
+            <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 8px;">常用预设</div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button class="btn btn-secondary btn-sm" onclick="setCron('*/5 * * * *')">每5分钟</button>
+                <button class="btn btn-secondary btn-sm" onclick="setCron('0 * * * *')">每小时</button>
+                <button class="btn btn-secondary btn-sm" onclick="setCron('0 0 * * *')">每天</button>
+                <button class="btn btn-secondary btn-sm" onclick="setCron('0 0 * * 0')">每周</button>
+                <button class="btn btn-secondary btn-sm" onclick="setCron('0 0 1 * *')">每月</button>
+            </div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">解释</label>
+            <div id="cron-desc"
+                style="font-size: 16px; padding: 16px; background: var(--bg-body); border-radius: 8px; min-height: 100px; display: flex; align-items: center;">
+                输入表达式以查看解释...
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/cronstrue@latest/dist/cronstrue.min.js"></script>
+<script>
+    function setCron(val) {
+        document.getElementById('cron-input').value = val;
+        explainCron();
+    }
+
+    function explainCron() {
+        const val = document.getElementById('cron-input').value;
+        const desc = document.getElementById('cron-desc');
+        try {
+            desc.textContent = cronstrue.toString(val, { locale: "zh_CN" });
+            desc.style.color = 'var(--text-primary)';
+        } catch (e) {
+            desc.textContent = "无效的 Cron 表达式";
+            desc.style.color = 'var(--danger)';
+        }
+    }
+
+    document.getElementById('cron-input').addEventListener('input', explainCron);
+    explainCron();
+</script>
+{% endblock %}

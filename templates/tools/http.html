@@ -1,0 +1,75 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<div class="row">
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">搜索状态码</label>
+            <input type="text" id="http-search" class="form-control" placeholder="输入代码 (200) 或描述 (OK)...">
+        </div>
+        <div id="http-list" style="margin-top: 16px; display: grid; gap: 8px; max-height: 500px; overflow-y: auto;">
+            <!-- Items injected by JS -->
+        </div>
+    </div>
+    <div class="col">
+        <div id="http-detail" style="background: var(--bg-body); padding: 24px; border-radius: 8px; display: none;">
+            <div id="detail-code" style="font-size: 48px; font-weight: 700; color: var(--primary);">200</div>
+            <div id="detail-title" style="font-size: 24px; font-weight: 600; margin-bottom: 16px;">OK</div>
+            <div id="detail-desc" style="font-size: 16px; line-height: 1.6; color: var(--text-secondary);">Request
+                fulfilled, document follows</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const codes = [
+        { code: 100, title: "Continue", desc: "Request received, please continue" },
+        { code: 200, title: "OK", desc: "Request fulfilled, document follows" },
+        { code: 201, title: "Created", desc: "Document created, URL follows" },
+        { code: 204, title: "No Content", desc: "Request fulfilled, nothing follows" },
+        { code: 301, title: "Moved Permanently", desc: "Object moved permanently -- see URI list" },
+        { code: 302, title: "Found", desc: "Object moved temporarily -- see URI list" },
+        { code: 304, title: "Not Modified", desc: "Document has not changed since given time" },
+        { code: 400, title: "Bad Request", desc: "Bad request syntax or unsupported method" },
+        { code: 401, title: "Unauthorized", desc: "No permission -- see authorization schemes" },
+        { code: 403, title: "Forbidden", desc: "Request forbidden -- authorization will not help" },
+        { code: 404, title: "Not Found", desc: "Nothing matches the given URI" },
+        { code: 405, title: "Method Not Allowed", desc: "Specified method is invalid for this server." },
+        { code: 429, title: "Too Many Requests", desc: "Request rate too high, wait a bit" },
+        { code: 500, title: "Internal Server Error", desc: "Server got itself in trouble" },
+        { code: 502, title: "Bad Gateway", desc: "Invalid response from upstream server" },
+        { code: 503, title: "Service Unavailable", desc: "Server overloaded or down for maintenance" },
+        { code: 504, title: "Gateway Timeout", desc: "Did not receive timely response from upstream" }
+    ];
+
+    const list = document.getElementById('http-list');
+    const search = document.getElementById('http-search');
+    const detail = document.getElementById('http-detail');
+
+    function render(filter = '') {
+        list.innerHTML = '';
+        const f = filter.toLowerCase();
+        codes.forEach(c => {
+            if (c.code.toString().includes(f) || c.title.toLowerCase().includes(f) || c.desc.toLowerCase().includes(f)) {
+                const div = document.createElement('div');
+                div.className = 'tool-card'; // Reuse tool-card style for list items
+                div.style.padding = '12px';
+                div.style.cursor = 'pointer';
+                div.innerHTML = `<strong>${c.code}</strong> - ${c.title}`;
+                div.onclick = () => showDetail(c);
+                list.appendChild(div);
+            }
+        });
+    }
+
+    function showDetail(c) {
+        detail.style.display = 'block';
+        document.getElementById('detail-code').textContent = c.code;
+        document.getElementById('detail-title').textContent = c.title;
+        document.getElementById('detail-desc').textContent = c.desc;
+    }
+
+    search.addEventListener('input', (e) => render(e.target.value));
+    render();
+</script>
+{% endblock %}

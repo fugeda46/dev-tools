@@ -1,0 +1,82 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<div class="row">
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">预览</label>
+            <div style="padding: 40px; display: flex; justify-content: center;">
+                <div id="shadow-preview" style="width: 100px; height: 100px; background: white; border-radius: 8px;">
+                </div>
+            </div>
+        </div>
+        <div class="input-group">
+            <label class="input-label">X 偏移: <span id="val-x">0</span>px</label>
+            <input type="range" id="shadow-x" min="-50" max="50" value="0" class="form-control">
+        </div>
+        <div class="input-group">
+            <label class="input-label">Y 偏移: <span id="val-y">4</span>px</label>
+            <input type="range" id="shadow-y" min="-50" max="50" value="4" class="form-control">
+        </div>
+        <div class="input-group">
+            <label class="input-label">模糊半径: <span id="val-blur">10</span>px</label>
+            <input type="range" id="shadow-blur" min="0" max="100" value="10" class="form-control">
+        </div>
+        <div class="input-group">
+            <label class="input-label">扩展半径: <span id="val-spread">0</span>px</label>
+            <input type="range" id="shadow-spread" min="-50" max="50" value="0" class="form-control">
+        </div>
+        <div class="input-group">
+            <label class="input-label">颜色及透明度</label>
+            <input type="color" id="shadow-color" value="#000000" class="form-control"
+                style="height: 40px; margin-bottom: 8px;">
+            <input type="range" id="shadow-opacity" min="0" max="1" step="0.01" value="0.1" class="form-control">
+        </div>
+    </div>
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">CSS 代码</label>
+            <textarea id="shadow-output" class="form-control" style="height: 150px;"
+                readonly>box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.1);</textarea>
+        </div>
+        <button class="btn btn-secondary" onclick="copyToClipboard(document.getElementById('shadow-output').value)">复制
+            CSS</button>
+    </div>
+</div>
+
+<script>
+    const inputs = ['x', 'y', 'blur', 'spread', 'opacity'];
+    const colorInput = document.getElementById('shadow-color');
+    const preview = document.getElementById('shadow-preview');
+    const output = document.getElementById('shadow-output');
+
+    function hexToRgb(hex) {
+        const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+        return result ? {
+            r: parseInt(result[1], 16),
+            g: parseInt(result[2], 16),
+            b: parseInt(result[3], 16)
+        } : null;
+    }
+
+    function updateShadow() {
+        const x = document.getElementById('shadow-x').value;
+        const y = document.getElementById('shadow-y').value;
+        const blur = document.getElementById('shadow-blur').value;
+        const spread = document.getElementById('shadow-spread').value;
+        const opacity = document.getElementById('shadow-opacity').value;
+        const colorHex = colorInput.value;
+        const rgb = hexToRgb(colorHex);
+
+        inputs.forEach(id => document.getElementById('val-' + id) ? document.getElementById('val-' + id).textContent = document.getElementById('shadow-' + id).value : null);
+
+        const css = `box-shadow: ${x}px ${y}px ${blur}px ${spread}px rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${opacity});`;
+        preview.style = css;
+        output.value = css;
+    }
+
+    inputs.forEach(id => document.getElementById('shadow-' + id).addEventListener('input', updateShadow));
+    colorInput.addEventListener('input', updateShadow);
+    updateShadow();
+</script>
+{% endblock %}

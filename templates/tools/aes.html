@@ -1,0 +1,63 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+
+<div class="row">
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">输入文本</label>
+            <textarea id="aes-input" class="form-control" style="height: 150px;" placeholder="秘密信息..."></textarea>
+        </div>
+        <div class="input-group">
+            <label class="input-label">密钥 (Key)</label>
+            <input type="text" id="aes-key" class="form-control" placeholder="SecretKey123">
+        </div>
+        <div class="actions">
+            <button id="btn-encrypt" class="btn btn-primary">加密</button>
+            <button id="btn-decrypt" class="btn btn-secondary">解密</button>
+        </div>
+    </div>
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">结果</label>
+            <textarea id="aes-output" class="form-control" style="height: 230px;" readonly></textarea>
+        </div>
+        <button class="btn btn-secondary"
+            onclick="copyToClipboard(document.getElementById('aes-output').value)">复制</button>
+    </div>
+</div>
+
+<script>
+    document.getElementById('btn-encrypt').addEventListener('click', () => {
+        const input = document.getElementById('aes-input').value;
+        const key = document.getElementById('aes-key').value;
+        if (!key) return showToast('请输入密钥', 'error');
+
+        try {
+            const encrypted = CryptoJS.AES.encrypt(input, key).toString();
+            document.getElementById('aes-output').value = encrypted;
+            showToast('加密成功', 'success');
+        } catch (e) {
+            showToast('加密失败', 'error');
+        }
+    });
+
+    document.getElementById('btn-decrypt').addEventListener('click', () => {
+        const input = document.getElementById('aes-input').value;
+        const key = document.getElementById('aes-key').value;
+        if (!key) return showToast('请输入密钥', 'error');
+
+        try {
+            const bytes = CryptoJS.AES.decrypt(input, key);
+            const decrypted = bytes.toString(CryptoJS.enc.Utf8);
+            if (!decrypted) throw new Error('Empty');
+            document.getElementById('aes-output').value = decrypted;
+            showToast('解密成功', 'success');
+        } catch (e) {
+            document.getElementById('aes-output').value = '';
+            showToast('解密失败 (密钥错误?)', 'error');
+        }
+    });
+</script>
+{% endblock %}

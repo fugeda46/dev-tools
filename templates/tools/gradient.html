@@ -1,0 +1,53 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<div class="row">
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">预览</label>
+            <div id="gradient-preview"
+                style="height: 200px; border-radius: 8px; background: linear-gradient(90deg, #007AFF, #00C7BE);"></div>
+        </div>
+        <div class="input-group">
+            <label class="input-label">颜色 1</label>
+            <input type="color" id="grad-c1" value="#007AFF" class="form-control" style="height: 40px;">
+        </div>
+        <div class="input-group">
+            <label class="input-label">颜色 2</label>
+            <input type="color" id="grad-c2" value="#00C7BE" class="form-control" style="height: 40px;">
+        </div>
+        <div class="input-group">
+            <label class="input-label">角度 (deg)</label>
+            <input type="range" id="grad-deg" min="0" max="360" value="90" class="form-control">
+            <div id="grad-deg-val" style="text-align: center; margin-top: 4px;">90deg</div>
+        </div>
+    </div>
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">CSS 代码</label>
+            <textarea id="grad-output" class="form-control" style="height: 150px;"
+                readonly>background: linear-gradient(90deg, #007AFF, #00C7BE);</textarea>
+        </div>
+        <button class="btn btn-secondary" onclick="copyToClipboard(document.getElementById('grad-output').value)">复制
+            CSS</button>
+    </div>
+</div>
+
+<script>
+    const c1 = document.getElementById('grad-c1');
+    const c2 = document.getElementById('grad-c2');
+    const deg = document.getElementById('grad-deg');
+    const preview = document.getElementById('gradient-preview');
+    const output = document.getElementById('grad-output');
+    const degVal = document.getElementById('grad-deg-val');
+
+    function updateGradient() {
+        const css = `background: linear-gradient(${deg.value}deg, ${c1.value}, ${c2.value});`;
+        preview.style = css;
+        output.value = css;
+        degVal.textContent = deg.value + 'deg';
+    }
+
+    [c1, c2, deg].forEach(el => el.addEventListener('input', updateGradient));
+</script>
+{% endblock %}

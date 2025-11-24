@@ -1,0 +1,69 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<style>
+    #md-preview {
+        padding: 16px;
+        background: white;
+        border-radius: 8px;
+        overflow-y: auto;
+    }
+
+    /* Dark mode support for preview */
+    @media (prefers-color-scheme: dark) {
+        #md-preview {
+            background: #1e1e1e;
+            color: #e0e0e0;
+        }
+    }
+
+    #md-preview h1,
+    #md-preview h2,
+    #md-preview h3 {
+        margin-top: 0;
+    }
+
+    #md-preview code {
+        background: rgba(127, 127, 127, 0.1);
+        padding: 2px 4px;
+        border-radius: 4px;
+    }
+
+    #md-preview pre {
+        background: rgba(127, 127, 127, 0.1);
+        padding: 12px;
+        border-radius: 8px;
+        overflow-x: auto;
+    }
+</style>
+
+<div class="row">
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">Markdown 源码</label>
+            <textarea id="md-input" class="form-control" style="height: 500px; font-family: monospace;"
+                placeholder="# Hello World"></textarea>
+        </div>
+    </div>
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">预览</label>
+            <div id="md-preview" class="form-control" style="height: 500px;"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const input = document.getElementById('md-input');
+    const preview = document.getElementById('md-preview');
+
+    input.addEventListener('input', () => {
+        preview.innerHTML = marked.parse(input.value);
+    });
+
+    // Initial text
+    input.value = "# Hello World\n\nThis is a **markdown** preview.\n\n- List item 1\n- List item 2\n\n```javascript\nconsole.log('Code block');\n```";
+    input.dispatchEvent(new Event('input'));
+</script>
+{% endblock %}

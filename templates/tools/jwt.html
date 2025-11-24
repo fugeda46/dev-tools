@@ -1,0 +1,47 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<script src="https://unpkg.com/jwt-decode@3.1.2/build/jwt-decode.js"></script>
+
+<div class="row">
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">JWT Token</label>
+            <textarea id="jwt-input" class="form-control" style="height: 150px;"
+                placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."></textarea>
+        </div>
+        <button id="btn-decode-jwt" class="btn btn-primary">解码 Token</button>
+    </div>
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">Header</label>
+            <textarea id="jwt-header" class="form-control" style="height: 100px;" readonly></textarea>
+        </div>
+        <div class="input-group">
+            <label class="input-label">Payload</label>
+            <textarea id="jwt-payload" class="form-control" style="height: 200px;" readonly></textarea>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('btn-decode-jwt').addEventListener('click', () => {
+        const input = document.getElementById('jwt-input').value;
+        const headerOut = document.getElementById('jwt-header');
+        const payloadOut = document.getElementById('jwt-payload');
+
+        try {
+            const decoded = jwt_decode(input);
+            const header = jwt_decode(input, { header: true });
+
+            headerOut.value = JSON.stringify(header, null, 4);
+            payloadOut.value = JSON.stringify(decoded, null, 4);
+            showToast('解码成功', 'success');
+        } catch (e) {
+            payloadOut.value = "无效的 Token";
+            headerOut.value = "";
+            showToast('解码失败', 'error');
+        }
+    });
+</script>
+{% endblock %}

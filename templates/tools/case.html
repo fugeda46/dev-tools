@@ -1,0 +1,83 @@
+{% extends "tools/tool_layout.html" %}
+
+{% block tool_content %}
+<div class="row">
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">输入文本</label>
+            <textarea id="case-input" class="form-control" style="height: 150px;"
+                placeholder="helloWorld or hello_world"></textarea>
+        </div>
+    </div>
+    <div class="col">
+        <div class="input-group">
+            <label class="input-label">转换结果</label>
+            <div style="display: grid; gap: 12px;">
+                <div class="input-group">
+                    <label style="font-size: 12px; color: var(--text-secondary);">UPPERCASE</label>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="out-upper" class="form-control" readonly>
+                        <button class="btn btn-secondary"
+                            onclick="copyToClipboard(document.getElementById('out-upper').value)">复制</button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label style="font-size: 12px; color: var(--text-secondary);">lowercase</label>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="out-lower" class="form-control" readonly>
+                        <button class="btn btn-secondary"
+                            onclick="copyToClipboard(document.getElementById('out-lower').value)">复制</button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label style="font-size: 12px; color: var(--text-secondary);">camelCase</label>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="out-camel" class="form-control" readonly>
+                        <button class="btn btn-secondary"
+                            onclick="copyToClipboard(document.getElementById('out-camel').value)">复制</button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label style="font-size: 12px; color: var(--text-secondary);">snake_case</label>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="out-snake" class="form-control" readonly>
+                        <button class="btn btn-secondary"
+                            onclick="copyToClipboard(document.getElementById('out-snake').value)">复制</button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label style="font-size: 12px; color: var(--text-secondary);">PascalCase</label>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="out-pascal" class="form-control" readonly>
+                        <button class="btn btn-secondary"
+                            onclick="copyToClipboard(document.getElementById('out-pascal').value)">复制</button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label style="font-size: 12px; color: var(--text-secondary);">kebab-case</label>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="out-kebab" class="form-control" readonly>
+                        <button class="btn btn-secondary"
+                            onclick="copyToClipboard(document.getElementById('out-kebab').value)">复制</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"></script>
+<script>
+    document.getElementById('case-input').addEventListener('input', (e) => {
+        const val = e.target.value;
+        if (!val) return;
+
+        document.getElementById('out-upper').value = val.toUpperCase();
+        document.getElementById('out-lower').value = val.toLowerCase();
+        document.getElementById('out-camel').value = _.camelCase(val);
+        document.getElementById('out-snake').value = _.snakeCase(val);
+        document.getElementById('out-pascal').value = _.upperFirst(_.camelCase(val));
+        document.getElementById('out-kebab').value = _.kebabCase(val);
+    });
+</script>
+{% endblock %}

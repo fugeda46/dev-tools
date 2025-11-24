@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block header %}我的收藏{% endblock %}
+
+{% block content %}
+<div class="tools-grid animate-slide-up" id="favorites-grid">
+    <!-- Populated by JS -->
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const grid = document.getElementById('favorites-grid');
+        const favs = Favorites.getAll();
+
+        if (favs.length === 0) {
+            grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-secondary);">暂无收藏工具</div>';
+            return;
+        }
+
+        // ALL_TOOLS is injected in base.html
+        const toolsMap = {};
+        ALL_TOOLS.forEach(t => toolsMap[t.id] = t);
+
+        favs.forEach(id => {
+            const t = toolsMap[id];
+            if (!t) return;
+
+            const card = document.createElement('a');
+            card.href = `/tool/${t.id}`;
+            card.className = 'tool-card';
+            card.dataset.id = t.id;
+            card.innerHTML = `
+            <button class="fav-btn active" data-id="${t.id}">
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </button>
+            <div class="tool-icon-wrapper">
+                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+                    <!-- Generic Icon Logic - Simplified for JS rendering -->
+                    <circle cx="12" cy="12" r="10"></circle>
+                </svg>
+            </div>
+            <div>
+                <div class="tool-name">${t.name}</div>
+                <div class="tool-desc">${t.desc}</div>
+            </div>
+        `;
+            grid.appendChild(card);
+        });
+    });
+</script>
+{% endblock %}
